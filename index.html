@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weak Session Management Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+    .box {
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+    }
+    .msg {
+      margin-top: 10px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Weak Session Management Demo</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="login()">Login</button>
+    <div class="msg" id="message"></div>
+  </div>
+
+  <script>
+    function login() {
+      var user = document.getElementById("username").value;
+      var pass = document.getElementById("password").value;
+
+      // Demo credentials
+      if (user === "admin" && pass === "1234") {
+        // weak session storage
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("user", user);
+
+        alert("Login successful!");
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerText = "Welcome, " + user;
+      } else {
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerText = "Invalid username or password!";
+      }
+    }
+  </script>
+
+</body>
+</html>
